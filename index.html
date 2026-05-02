@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TradeJournal — The journal disciplined swing traders deserve</title>
+<meta name="description" content="Track every position, learn from every exit, and know your tax bill — all on your own computer. A Windows app for disciplined swing traders." />
+<meta property="og:title" content="TradeJournal — for disciplined swing traders" />
+<meta property="og:description" content="Track positions, learn from exits, know your tax bill. Local-only. No account. No subscription. On the Microsoft Store." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --primary-50: #eff6ff;
+    --primary-100: #dbeafe;
+    --primary-500: #3b82f6;
+    --primary-600: #2563eb;
+    --primary-700: #1d4ed8;
+    --indigo-500: #6366f1;
+    --emerald-500: #10b981;
+    --emerald-600: #059669;
+    --red-500: #ef4444;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #4b5563;
+    --gray-600: #374151;
+    --gray-700: #1f2937;
+    --gray-800: #111827;
+    --gray-900: #0b1220;
+    --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+    --shadow-md: 0 4px 12px rgba(17, 24, 39, 0.06);
+    --shadow-lg: 0 12px 32px rgba(37, 99, 235, 0.12);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--gray-900);
+    background: var(--gray-50);
+    line-height: 1.6;
+    font-weight: 450;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { letter-spacing: -0.02em; }
+  p { color: var(--gray-700); }
+
+  a { color: var(--primary-600); text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ================== HERO ================== */
+  .hero {
+    position: relative;
+    padding: 80px 0 100px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: -20% -10% 30%;
+    z-index: -1;
+    background:
+      radial-gradient(45% 50% at 20% 30%, rgba(37, 99, 235, 0.18), transparent 70%),
+      radial-gradient(40% 45% at 80% 20%, rgba(99, 102, 241, 0.15), transparent 70%),
+      radial-gradient(35% 40% at 60% 80%, rgba(16, 185, 129, 0.12), transparent 70%);
+    animation: drift 22s ease-in-out infinite alternate;
+    filter: blur(8px);
+  }
+  @keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(-3%, 2%) scale(1.05); }
+    100% { transform: translate(2%, -2%) scale(1.02); }
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 64px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--gray-900);
+  }
+  .brand img { width: 36px; height: 36px; border-radius: 8px; }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: var(--gray-600);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 200ms;
+  }
+  .nav-links a:hover { color: var(--gray-900); }
+
+  .hero-content {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+    animation: heroFadeIn 800ms ease-out;
+  }
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .eyebrow {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--primary-100);
+    color: var(--primary-700);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: clamp(36px, 6vw, 60px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+    margin-bottom: 24px;
+    color: var(--gray-900);
+  }
+  h1 .accent {
+    background: linear-gradient(135deg, var(--primary-600), var(--indigo-500));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub {
+    font-size: clamp(17px, 2vw, 20px);
+    color: var(--gray-600);
+    max-width: 640px;
+    margin: 0 auto 32px;
+  }
+
+  .trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+  .trust-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-700);
+    box-shadow: var(--shadow-sm);
+    opacity: 0;
+    animation: chipIn 500ms ease-out forwards;
+  }
+  .trust-chip:nth-child(1) { animation-delay: 200ms; }
+  .trust-chip:nth-child(2) { animation-delay: 280ms; }
+  .trust-chip:nth-child(3) { animation-delay: 360ms; }
+  .trust-chip:nth-child(4) { animation-delay: 440ms; }
+  .trust-chip svg { color: var(--emerald-600); }
+  @keyframes chipIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 220ms ease;
+  }
+  .btn-primary {
+    background: var(--primary-600);
+    color: white;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+  }
+  .btn-primary:hover {
+    background: var(--primary-700);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32);
+  }
+  .btn-primary:hover .arrow { transform: translateX(3px); }
+  .btn-primary .arrow { transition: transform 200ms; }
+  .btn-secondary {
+    background: white;
+    color: var(--gray-700);
+    border: 1px solid var(--gray-200);
+  }
+  .btn-secondary:hover {
+    border-color: var(--gray-300);
+    color: var(--gray-900);
+    transform: translateY(-1px);
+  }
+
+  .hero-meta {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--gray-500);
+  }
+
+  /* ================== SECTIONS ================== */
+  section { padding: 80px 0; }
+  .section-head {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 56px;
+  }
+  .section-head h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+    color: var(--gray-900);
+  }
+  .section-head p {
+    color: var(--gray-600);
+    font-size: 17px;
+  }
+
+  /* ================== FEATURE TABS ================== */
+  .features-section { background: white; border-top: 1px solid var(--gray-100); border-bottom: 1px solid var(--gray-100); }
+
+  .feature-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+  .feature-tab {
+    padding: 10px 18px;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 999px;
+    color: var(--gray-700);
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 220ms ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-tab:hover { border-color: var(--primary-500); color: var(--primary-700); }
+  .feature-tab.is-active {
+    background: var(--primary-600);
+    border-color: var(--primary-600);
+    color: white;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  }
+  .feature-tab .tab-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 0 0 999px 999px;
+    pointer-events: none;
+  }
+  .feature-tab.is-active.is-autoplaying .tab-progress {
+    width: 100%;
+    transition: width var(--tab-duration, 4500ms) linear;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .feature-tab .tab-progress { display: none; }
+  }
+
+  .feature-stage {
+    background: linear-gradient(180deg, var(--gray-50) 0%, white 100%);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .feature-panel {
+    display: none;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 36px;
+    align-items: center;
+    animation: panelFade 350ms ease-out;
+  }
+  .feature-panel.is-active { display: grid; }
+  @keyframes panelFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .feature-copy h3 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-bottom: 14px;
+    color: var(--gray-900);
+  }
+  .feature-copy p {
+    color: var(--gray-600);
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+  .feature-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .feature-bullets li {
+    display: flex;
+    gap: 10px;
+    color: var(--gray-700);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .feature-bullets li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2310b981'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+  }
+
+  .feature-screenshot {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    background: white;
+  }
+  .feature-screenshot img { width: 100%; height: auto; display: block; }
+
+  /* ================== TRUST DEEP-DIVE ================== */
+  .trust-section {
+    padding: 96px 0;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.06), transparent 50%),
+      var(--gray-50);
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .trust-card {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 32px 26px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 300ms ease, box-shadow 300ms ease;
+  }
+  .trust-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .trust-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--primary-100);
+    color: var(--primary-700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    font-size: 22px;
+  }
+  .trust-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--gray-900);
+  }
+  .trust-card p {
+    color: var(--gray-600);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  /* ================== AUDIENCE ================== */
+  .audience-section {
+    padding: 80px 0;
+    background: white;
+    border-top: 1px solid var(--gray-100);
+  }
+  .audience-card {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 48px 40px;
+    background: linear-gradient(135deg, var(--primary-50), white);
+    border: 1px solid var(--primary-100);
+    border-radius: var(--radius-xl);
+  }
+  .audience-card h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    color: var(--gray-900);
+  }
+  .audience-card p {
+    color: var(--gray-700);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .audience-card .for-not {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .pill-yes, .pill-no {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .pill-yes { background: rgba(16, 185, 129, 0.1); color: var(--emerald-600); }
+  .pill-no { background: rgba(107, 114, 128, 0.08); color: var(--gray-500); text-decoration: line-through; text-decoration-color: var(--gray-400); }
+
+  /* ================== FINAL CTA ================== */
+  .cta-section {
+    padding: 100px 0;
+    text-align: center;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(37, 99, 235, 0.1), transparent 60%),
+      radial-gradient(circle at 70% 70%, rgba(99, 102, 241, 0.08), transparent 60%),
+      var(--gray-50);
+  }
+  .cta-section h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-bottom: 16px;
+    color: var(--gray-900);
+  }
+  .cta-section p {
+    color: var(--gray-600);
+    font-size: 18px;
+    margin-bottom: 32px;
+  }
+  .system-req {
+    margin-top: 18px;
+    color: var(--gray-500);
+    font-size: 13.5px;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  /* ================== FOOTER ================== */
+  footer {
+    padding: 36px 0;
+    background: white;
+    border-top: 1px solid var(--gray-200);
+  }
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    color: var(--gray-500);
+    font-size: 14px;
+  }
+  .footer-row a { color: var(--gray-600); margin-left: 16px; }
+  .footer-row a:hover { color: var(--gray-900); }
+
+  /* ================== REVEAL ANIMATION ================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 700ms ease-out, transform 700ms ease-out;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ================== RESPONSIVE ================== */
+  @media (max-width: 880px) {
+    .feature-panel.is-active { grid-template-columns: 1fr; }
+    .feature-copy { order: 2; }
+    .feature-screenshot { order: 1; }
+    .trust-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero { padding: 56px 0 80px; }
+    section { padding: 60px 0; }
+    .feature-stage { padding: 20px; }
+  }
+
+  /* ================== LIGHTBOX & VIDEO BUTTON ================== */
+  .feature-screenshot { cursor: zoom-in; position: relative; }
+  .video-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 11px 18px;
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    color: var(--gray-900);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  }
+  .video-cta:hover {
+    transform: translateY(-2px);
+    border-color: #ff0000;
+    box-shadow: 0 8px 20px rgba(255, 0, 0, 0.12);
+  }
+  .video-cta .yt-logo {
+    width: 28px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+  .video-cta .video-cta-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+  }
+  .video-cta .video-cta-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gray-500);
+    font-weight: 600;
+  }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.88);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    animation: lbFade 220ms ease-out;
+  }
+  .lightbox.is-open { display: flex; }
+  @keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
+  .lightbox img,
+  .lightbox .lb-video {
+    max-width: 100%;
+    max-height: 86vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    animation: lbZoom 280ms ease-out;
+  }
+  .lightbox .lb-video {
+    width: min(1100px, 92vw);
+    aspect-ratio: 16 / 9;
+    border: 0;
+    background: black;
+    display: none;
+  }
+  .lightbox.is-video img { display: none; }
+  .lightbox.is-video .lb-video { display: block; }
+  .lightbox.is-video .lb-prev,
+  .lightbox.is-video .lb-next,
+  .lightbox.is-video .lb-caption { display: none; }
+  @keyframes lbZoom {
+    from { transform: scale(0.94); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+  .lb-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--gray-900);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    transition: transform 180ms, background 180ms;
+  }
+  .lb-btn:hover { background: white; transform: translateY(-50%) scale(1.06); }
+  .lb-prev { left: 24px; }
+  .lb-next { right: 24px; }
+  .lb-close {
+    top: 24px;
+    right: 24px;
+    transform: none;
+    width: 40px;
+    height: 40px;
+  }
+  .lb-close:hover { transform: scale(1.06); }
+  .lb-caption {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 6px 14px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  @media (max-width: 600px) {
+    .lb-prev, .lb-next { width: 40px; height: 40px; font-size: 18px; }
+    .lb-prev { left: 12px; } .lb-next { right: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .hero::before { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- =============== HERO =============== -->
+<header class="hero">
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <img src="icon.png" alt="TradeJournal" />
+        <span>TradeJournal</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#download">Download</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <span class="eyebrow">Built for swing traders · India-first</span>
+      <h1>The journal disciplined<br/><span class="accent">swing traders deserve.</span></h1>
+      <p class="hero-sub">Track every position, learn from every exit, and know your tax bill — all on your own computer. No account. No subscription. No cloud.</p>
+
+      <div class="trust-strip">
+        <span class="trust-chip"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd"/></svg>Local-only data</span>
+        <span class="trust-chip"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>No account</span>
+        <span class="trust-chip"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>No subscription</span>
+        <span class="trust-chip"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>Windows-native</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9p96m52hcw1s" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#F25022" d="M2 2h9.5v9.5H2z"/><path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00A4EF" d="M2 12.5h9.5V22H2z"/><path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z"/></svg>
+          Get it on the Microsoft Store
+          <span class="arrow">→</span>
+        </a>
+        <a class="btn btn-secondary" href="#features">See features</a>
+      </div>
+      <div class="hero-meta">Low one-time fee · No subscription · Built by an indie dev</div>
+    </div>
+  </div>
+</header>
+
+<!-- =============== FEATURES =============== -->
+<section id="features" class="features-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Everything you need to trade with discipline</h2>
+      <p>Six tools, one app. Click any tab to see it in action.</p>
+    </div>
+
+    <div class="feature-tabs reveal" role="tablist">
+      <button class="feature-tab is-active" data-tab="tax" role="tab" aria-selected="true">💰 Tax Estimate<span class="tab-progress"></span></button>
+      <button class="feature-tab" data-tab="strategies" role="tab">🎯 Strategies<span class="tab-progress"></span></button>
+      <button class="feature-tab" data-tab="analysis" role="tab">📊 Strategy Analysis<span class="tab-progress"></span></button>
+      <button class="feature-tab" data-tab="learnings" role="tab">📓 Learnings<span class="tab-progress"></span></button>
+      <button class="feature-tab" data-tab="brokers" role="tab">🏦 Multi-broker<span class="tab-progress"></span></button>
+      <button class="feature-tab" data-tab="backups" role="tab">💾 Auto Backups<span class="tab-progress"></span></button>
+      <button class="feature-tab" data-tab="import" role="tab">📥 Flexible Import<span class="tab-progress"></span></button>
+    </div>
+
+    <div class="feature-stage reveal">
+
+      <div class="feature-panel is-active" data-panel="tax">
+        <div class="feature-copy">
+          <h3>Know your tax bill before March 31.</h3>
+          <p>Built for the Indian swing trader. STCG, LTCG, the Budget 2024 rate split, the ₹1.25L exemption — all computed automatically from your closed trades.</p>
+          <ul class="feature-bullets">
+            <li>Loss set-off applied correctly (STCL → STCG → LTCG)</li>
+            <li>Quarterly advance tax schedule with overdue alerts</li>
+            <li>CA-style workings — exportable, audit-ready</li>
+            <li>Smart insights: harvesting window, carry-forward losses</li>
+          </ul>
+          <button class="video-cta" data-video="wxI8S6AcrX0" aria-label="Watch Tax Estimate tutorial on YouTube">
+            <svg class="yt-logo" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><path d="M27.4 3.1a3.5 3.5 0 0 0-2.5-2.5C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z" fill="#FF0000"/><path d="M11.2 14.3 18.4 10l-7.2-4.3v8.6z" fill="#fff"/></svg>
+            <span class="video-cta-text">
+              <span class="video-cta-label">Tutorial · 2 min</span>
+              <span>Watch how Tax Estimate works</span>
+            </span>
+          </button>
+        </div>
+        <div class="feature-screenshot">
+          <img src="screenshots/tax-estimate.png" alt="Tax Estimate page showing FY 2025-26 with summary cards, advance tax quarterly schedule and full computation workings" loading="lazy"/>
+        </div>
+      </div>
+
+      <div class="feature-panel" data-panel="strategies">
+        <div class="feature-copy">
+          <h3>Define your playbooks. Tag every trade.</h3>
+          <p>V20, SMA, Cup &amp; Handle, Reverse Head &amp; Shoulder, Value Investing — whatever you run, define it once and apply it to every trade. Your journal, your vocabulary.</p>
+          <ul class="feature-bullets">
+            <li>Create unlimited custom strategies with names &amp; descriptions</li>
+            <li>Edit or remove strategies any time</li>
+            <li>Every trade can be tagged to a strategy</li>
+            <li>Powers the analysis view, the journal, and tax breakdowns</li>
+          </ul>
+        </div>
+        <div class="feature-screenshot">
+          <img src="screenshots/strategies.png" alt="Strategies management page showing six custom strategies (3x in 3 Years, Cup With Handle, SMA, V20, Value Investing, Reverse Head and Shoulder) each with a name and short description" loading="lazy"/>
+        </div>
+      </div>
+
+      <div class="feature-panel" data-panel="analysis">
+        <div class="feature-copy">
+          <h3>See which playbook actually makes you money.</h3>
+          <p>Once your trades are tagged, the dashboard shows you the truth: which strategies you're allocating capital to, and which ones are paying off.</p>
+          <ul class="feature-bullets">
+            <li>Allocation breakdown — bar chart and donut</li>
+            <li>Unrealised P&amp;L by strategy, gain vs loss visualised</li>
+            <li>Sortable table: allocation %, current value, P&amp;L</li>
+            <li>No more guessing — let the numbers decide</li>
+          </ul>
+        </div>
+        <div class="feature-screenshot">
+          <img src="screenshots/strategy-analysis.png" alt="Strategy Allocation and Performance dashboard showing bar charts and donut breakdowns of allocation, unrealized P&L by strategy, and a sortable table of allocation, value and P&L per strategy" loading="lazy"/>
+        </div>
+      </div>
+
+      <div class="feature-panel" data-panel="learnings">
+        <div class="feature-copy">
+          <h3>Turn every exit into a lesson.</h3>
+          <p>The hardest part of trading isn't the entry — it's reviewing your exits honestly. The Learnings Journal makes it the easy part.</p>
+          <ul class="feature-bullets">
+            <li>Tag each exit as expected, unexpected, or unsure</li>
+            <li>Visual timeline of realised profit + decision quality</li>
+            <li>Filter by strategy, outcome, date, or symbol</li>
+            <li>Build a personal library of "what I learned this trade"</li>
+          </ul>
+          <button class="video-cta" data-video="XbAAju7QXSs" aria-label="Watch Learnings tutorial on YouTube">
+            <svg class="yt-logo" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><path d="M27.4 3.1a3.5 3.5 0 0 0-2.5-2.5C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z" fill="#FF0000"/><path d="M11.2 14.3 18.4 10l-7.2-4.3v8.6z" fill="#fff"/></svg>
+            <span class="video-cta-text">
+              <span class="video-cta-label">Tutorial · 2 min</span>
+              <span>Watch how the Learnings Journal works</span>
+            </span>
+          </button>
+        </div>
+        <div class="feature-screenshot">
+          <img src="screenshots/learnings.png" alt="Learnings page with timeline chart showing expected and unexpected outcomes plus a filterable table of learnings" loading="lazy"/>
+        </div>
+      </div>
+
+      <div class="feature-panel" data-panel="brokers">
+        <div class="feature-copy">
+          <h3>Zerodha + Upstox + anything else, in one place.</h3>
+          <p>Most traders spread positions across two or three brokers. TradeJournal stitches them into one portfolio so you finally see the full picture.</p>
+          <ul class="feature-bullets">
+            <li>Filter holdings by broker — or view everything together</li>
+            <li>Allocation &amp; current P&amp;L charts grouped by broker</li>
+            <li>Each trade is tagged with its broker automatically</li>
+            <li>Live Zerodha sync, plus CSV/manual for the rest</li>
+          </ul>
+        </div>
+        <div class="feature-screenshot">
+          <img src="screenshots/multi-broker.png" alt="Open Positions page with broker filter dropdown showing Upstox and Zerodha, and individual broker tags on each position" loading="lazy"/>
+        </div>
+      </div>
+
+      <div class="feature-panel" data-panel="backups">
+        <div class="feature-copy">
+          <h3>Seven rolling backups, automatic, local.</h3>
+          <p>Your journal is the most expensive notebook you'll ever own. We make sure you can never lose it — without ever uploading it.</p>
+          <ul class="feature-bullets">
+            <li>Auto-backup runs every time you close the app</li>
+            <li>Up to seven rolling restore points kept by default</li>
+            <li>Safety backup created before any restore</li>
+            <li>All backups stored in a folder you control</li>
+          </ul>
+        </div>
+        <div class="feature-screenshot">
+          <img src="screenshots/backups.png" alt="Automatic Backups settings card showing Healthy status, last backup time, total backups and storage used" loading="lazy"/>
+        </div>
+      </div>
+
+      <div class="feature-panel" data-panel="import">
+        <div class="feature-copy">
+          <h3>Import from any broker — or add trades manually.</h3>
+          <p>Got a CSV from your broker? Map three columns and you're in. Prefer to type each trade in by hand? That works too. Your data, your way.</p>
+          <ul class="feature-bullets">
+            <li>Auto-map common column names (Symbol, Quantity, Avg Price)</li>
+            <li>Preview every row before import — never blind-load</li>
+            <li>Manual entry form with strategy + reasoning fields</li>
+            <li>Files stay on your device — nothing is uploaded</li>
+          </ul>
+          <button class="video-cta" data-video="zYRNbod-0H4" aria-label="Watch CSV Import tutorial on YouTube">
+            <svg class="yt-logo" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><path d="M27.4 3.1a3.5 3.5 0 0 0-2.5-2.5C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z" fill="#FF0000"/><path d="M11.2 14.3 18.4 10l-7.2-4.3v8.6z" fill="#fff"/></svg>
+            <span class="video-cta-text">
+              <span class="video-cta-label">Tutorial · 2 min</span>
+              <span>Watch the CSV import flow</span>
+            </span>
+          </button>
+        </div>
+        <div class="feature-screenshot">
+          <img src="screenshots/csv-import.png" alt="Import Holdings CSV modal with column mapping dropdowns and a preview table showing how source columns map to app fields" loading="lazy"/>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =============== TRUST DEEP-DIVE =============== -->
+<section id="privacy" class="trust-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Privacy isn't a marketing line. It's the architecture.</h2>
+      <p>Most "free" finance apps pay their bills by selling your data. We built TradeJournal so we couldn't do that even if we wanted to.</p>
+    </div>
+
+    <div class="trust-grid">
+      <div class="trust-card reveal">
+        <div class="trust-icon">🔒</div>
+        <h3>Your data stays on your device</h3>
+        <p>TradeJournal is a desktop app with a local SQLite database. We don't run a server. We can't see your trades, holdings, or P&amp;L. Ever.</p>
+      </div>
+      <div class="trust-card reveal">
+        <div class="trust-icon">🚫</div>
+        <h3>No account, no subscription</h3>
+        <p>Install it, open it, use it. There's no signup, no login, no recurring charge, no upsell. Just the app.</p>
+      </div>
+      <div class="trust-card reveal">
+        <div class="trust-icon">💾</div>
+        <h3>You own your backups</h3>
+        <p>All seven rolling backups live in a folder you control on your own machine. Copy them, encrypt them, take them anywhere. They're yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== AUDIENCE =============== -->
+<section class="audience-section">
+  <div class="container">
+    <div class="audience-card reveal">
+      <h2>Made for one type of trader.</h2>
+      <p>TradeJournal is purpose-built for swing traders holding positions for months to years. The features, the tax logic, the journal — everything assumes you're playing the long game.</p>
+      <div class="for-not">
+        <span class="pill-yes">✓ Swing traders</span>
+        <span class="pill-yes">✓ Position traders</span>
+        <span class="pill-yes">✓ Long-term investors</span>
+        <span class="pill-no">Day traders</span>
+        <span class="pill-no">Options buyers</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== FINAL CTA =============== -->
+<section id="download" class="cta-section">
+  <div class="container">
+    <div class="reveal">
+      <h2>Start your trading journal today.</h2>
+      <p>Local. Yours. One install away.</p>
+      <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9p96m52hcw1s" target="_blank" rel="noopener" style="font-size: 16px; padding: 16px 28px;">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#F25022" d="M2 2h9.5v9.5H2z"/><path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00A4EF" d="M2 12.5h9.5V22H2z"/><path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z"/></svg>
+        Get it on the Microsoft Store
+        <span class="arrow">→</span>
+      </a>
+      <div class="system-req">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a2 2 0 012-2h10a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V4z"/></svg>
+        Windows 10 / 11 · Low one-time fee · No subscription
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== FOOTER =============== -->
+<!-- =============== LIGHTBOX =============== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+  <img id="lbImage" src="" alt="" />
+  <iframe id="lbVideo" class="lb-video" allow="autoplay; encrypted-media" allowfullscreen title="Feature walkthrough"></iframe>
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<footer>
+  <div class="container footer-row">
+    <div>Built by Ashish Singh · @DrupalBaba</div>
+  </div>
+</footer>
+
+<script>
+  // Feature tabs with auto-rotate
+  const tabs = Array.from(document.querySelectorAll('.feature-tab'));
+  const panels = document.querySelectorAll('.feature-panel');
+  const tabsContainer = document.querySelector('.feature-tabs');
+  const stage = document.querySelector('.feature-stage');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TAB_DURATION = 4500;
+  document.documentElement.style.setProperty('--tab-duration', TAB_DURATION + 'ms');
+
+  let activeIndex = 0;
+  let autoTimer = null;
+  let autoStopped = false;
+
+  function activateTab(i, { auto = false } = {}) {
+    activeIndex = (i + tabs.length) % tabs.length;
+    const target = tabs[activeIndex].dataset.tab;
+    tabs.forEach((t, idx) => {
+      const active = idx === activeIndex;
+      t.classList.remove('is-autoplaying');
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    panels.forEach(p => p.classList.toggle('is-active', p.dataset.panel === target));
+    if (auto && !reduceMotion && !autoStopped) {
+      // restart progress animation on the newly active tab
+      const activeTab = tabs[activeIndex];
+      void activeTab.offsetWidth; // reflow to reset transition
+      activeTab.classList.add('is-autoplaying');
+    }
+  }
+
+  function startAuto() {
+    if (autoStopped || reduceMotion || autoTimer) return;
+    tabs[activeIndex].classList.add('is-autoplaying');
+    autoTimer = setInterval(() => activateTab(activeIndex + 1, { auto: true }), TAB_DURATION);
+  }
+  function pauseAuto() {
+    if (!autoTimer) return;
+    clearInterval(autoTimer);
+    autoTimer = null;
+    tabs.forEach(t => t.classList.remove('is-autoplaying'));
+  }
+  function stopAutoForever() {
+    autoStopped = true;
+    pauseAuto();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      stopAutoForever();
+      activateTab(i);
+    });
+  });
+
+  // Pause on hover/focus, resume on leave/blur
+  if (stage && tabsContainer) {
+    [stage, tabsContainer].forEach(el => {
+      el.addEventListener('mouseenter', pauseAuto);
+      el.addEventListener('mouseleave', startAuto);
+      el.addEventListener('focusin', pauseAuto);
+      el.addEventListener('focusout', startAuto);
+    });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseAuto(); else startAuto();
+  });
+
+  // Start auto-rotation only when the showcase is in view
+  if (!reduceMotion && stage) {
+    const stageObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) startAuto(); else pauseAuto();
+      });
+    }, { threshold: 0.35 });
+    stageObserver.observe(stage);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImage = document.getElementById('lbImage');
+  const lbVideo = document.getElementById('lbVideo');
+  const lbCaption = document.getElementById('lbCaption');
+  const shotEls = Array.from(document.querySelectorAll('.feature-screenshot'));
+  let lbIndex = 0;
+
+  function openImageLightbox(i) {
+    lbIndex = (i + shotEls.length) % shotEls.length;
+    const img = shotEls[lbIndex].querySelector('img');
+    lb.classList.remove('is-video');
+    lbVideo.src = '';
+    lbImage.src = img.src;
+    lbImage.alt = img.alt;
+    lbCaption.textContent = `${lbIndex + 1} / ${shotEls.length}`;
+    lb.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+  function openVideoLightbox(videoId) {
+    lb.classList.add('is-video');
+    lbVideo.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+    lbCaption.textContent = '';
+    lb.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lb.classList.remove('is-open');
+    lb.classList.remove('is-video');
+    lbVideo.src = '';
+    document.body.style.overflow = '';
+  }
+  shotEls.forEach((el, i) => {
+    el.addEventListener('click', () => openImageLightbox(i));
+  });
+  document.querySelectorAll('.video-cta').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openVideoLightbox(btn.dataset.video);
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', () => openImageLightbox(lbIndex - 1));
+  document.getElementById('lbNext').addEventListener('click', () => openImageLightbox(lbIndex + 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (lb.classList.contains('is-video')) return;
+    if (e.key === 'ArrowLeft') openImageLightbox(lbIndex - 1);
+    if (e.key === 'ArrowRight') openImageLightbox(lbIndex + 1);
+  });
+</script>
+</body>
+</html>
